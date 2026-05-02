@@ -1,0 +1,276 @@
+
+/home/kirill/projects/lab-riscv-asm/scr1/build/verilator_wf_AHB_MAX_imc_IPIC_1_TCM_1_VIRQ_1_TRACE_1/sbreak.elf:     file format elf32-littleriscv
+/home/kirill/projects/lab-riscv-asm/scr1/build/verilator_wf_AHB_MAX_imc_IPIC_1_TCM_1_VIRQ_1_TRACE_1/sbreak.elf
+architecture: riscv:rv32, flags 0x00000112:
+EXEC_P, HAS_SYMS, D_PAGED
+start address 0x00000800
+
+Program Header:
+0x70000003 off    0x00001988 vaddr 0x00000000 paddr 0x00000000 align 2**0
+         filesz 0x0000004b memsz 0x00000000 flags r--
+    LOAD off    0x00001000 vaddr 0x00000000 paddr 0x00000000 align 2**12
+         filesz 0x00000988 memsz 0x000009a0 flags rwx
+    LOAD off    0x00000c00 vaddr 0x0000fc00 paddr 0x0000fc00 align 2**12
+         filesz 0x00000000 memsz 0x00000400 flags rw-
+
+Sections:
+Idx Name              Size      VMA       LMA       File off  Algn  Flags
+  0 .text.init        0000087e  00000000  00000000  00001000  2**6  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .text             000000a0  00000880  00000880  00001880  2**5  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .data             00000020  00000920  00000920  00001920  2**4  CONTENTS, ALLOC, LOAD, DATA
+  3 .tohost           00000048  00000940  00000940  00001940  2**6  CONTENTS, ALLOC, LOAD, DATA
+  4 .sdata            00000018  00000988  00000988  00001988  2**0  ALLOC
+  5 .tdata            00000000  000009a0  000009a0  00001988  2**0  CONTENTS, ALLOC, LOAD, DATA, THREAD_LOCAL
+  6 .tbss             00000000  000009a0  000009a0  00000000  2**0  ALLOC, THREAD_LOCAL
+  7 .bss              00000000  000009a0  000009a0  00001988  2**0  ALLOC
+  8 .stack            00000400  0000fc00  0000fc00  00001c00  2**0  ALLOC
+  9 .riscv.attributes 0000004b  00000000  00000000  00001988  2**0  CONTENTS, READONLY
+SYMBOL TABLE:
+00000000 l    d  .text.init	00000000 .text.init
+00000880 l    d  .text	00000000 .text
+00000920 l    d  .data	00000000 .data
+00000940 l    d  .tohost	00000000 .tohost
+00000988 l    d  .sdata	00000000 .sdata
+000009a0 l    d  .tdata	00000000 .tdata
+000009a0 l    d  .tbss	00000000 .tbss
+000009a0 l    d  .bss	00000000 .bss
+0000fc00 l    d  .stack	00000000 .stack
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 sbreak.o
+000008e0 l       .text	00000000 sc_exit
+00000880 l       .text	00000000 MSG_TRAP
+000006c0 l       .text.init	00000000 trap_vector
+00000716 l       .text.init	00000000 _report
+000006f2 l       .text.init	00000000 handle_break
+00000714 l       .text.init	00000000 handle_exception
+00000714 l       .text.init	00000000 other_exception
+000006fe l       .text.init	00000000 next_iter
+00000896 l       .text	00000000 _run_test
+00000898 l       .text	00000000 do_break
+000008a0 l       .text	00000000 fail
+000008ac l       .text	00000000 pass
+000008d4 l       .text	00000000 ecall
+00000400 g       *ABS*	00000000 STACK_SIZE
+00001188 g       .sdata	00000000 __global_pointer$
+00000940 g       .data	00000000 end_signature
+00000920 g       .data	00000000 begin_regstate
+00000940 g       .data	00000000 begin_signature
+00000800 g       .text.init	00000000 _start
+00000020 g       *ABS*	00000000 CL_SIZE
+000000f8 g       .text.init	00000000 SIM_STOP
+000008b8  w      .text	00000000 mtvec_handler
+000009a0 g       .bss	00000000 _end
+00000980 g       .tohost	00000000 fromhost
+00000940 g       .tohost	00000000 tohost
+000000f4 g       .text.init	00000000 SIM_EXIT
+
+
+
+Disassembly of section .text.init:
+
+00000000 <SIM_EXIT-0xf4>:
+	...
+
+000000f4 <SIM_EXIT>:
+  f4:	00000013          	nop
+
+000000f8 <SIM_STOP>:
+  f8:	0000006f          	j	f8 <SIM_STOP>
+  fc:	ffff                	.insn	2, 0xffff
+  fe:	ffff                	.insn	2, 0xffff
+	...
+
+000006c0 <trap_vector>:
+ 6c0:	34202773          	csrr	a4,mcause
+ 6c4:	47a1                	li	a5,8
+ 6c6:	04f70863          	beq	a4,a5,716 <_report>
+ 6ca:	47a5                	li	a5,9
+ 6cc:	04f70563          	beq	a4,a5,716 <_report>
+ 6d0:	47ad                	li	a5,11
+ 6d2:	04f70263          	beq	a4,a5,716 <_report>
+ 6d6:	478d                	li	a5,3
+ 6d8:	00f70d63          	beq	a4,a5,6f2 <handle_break>
+ 6dc:	00000717          	auipc	a4,0x0
+ 6e0:	1dc70713          	addi	a4,a4,476 # 8b8 <mtvec_handler>
+ 6e4:	c311                	beqz	a4,6e8 <trap_vector+0x28>
+ 6e6:	8702                	jr	a4
+ 6e8:	34202773          	csrr	a4,mcause
+ 6ec:	02075463          	bgez	a4,714 <handle_exception>
+ 6f0:	a015                	j	714 <handle_exception>
+
+000006f2 <handle_break>:
+ 6f2:	f0000837          	lui	a6,0xf0000
+ 6f6:	00000897          	auipc	a7,0x0
+ 6fa:	18a88893          	addi	a7,a7,394 # 880 <MSG_TRAP>
+
+000006fe <next_iter>:
+ 6fe:	00088783          	lb	a5,0(a7)
+ 702:	00079463          	bnez	a5,70a <next_iter+0xc>
+ 706:	1da0006f          	j	8e0 <sc_exit>
+ 70a:	00f82023          	sw	a5,0(a6) # f0000000 <__global_pointer$+0xefffee78>
+ 70e:	0885                	addi	a7,a7,1
+ 710:	fefff06f          	j	6fe <next_iter>
+
+00000714 <handle_exception>:
+ 714:	4505                	li	a0,1
+
+00000716 <_report>:
+ 716:	1ca0006f          	j	8e0 <sc_exit>
+	...
+ 7c2:	0001                	nop
+ 7c4:	00000013          	nop
+ 7c8:	00000013          	nop
+ 7cc:	00000013          	nop
+ 7d0:	00000013          	nop
+ 7d4:	00000013          	nop
+ 7d8:	00000013          	nop
+ 7dc:	00000013          	nop
+ 7e0:	00000013          	nop
+ 7e4:	00000013          	nop
+ 7e8:	00000013          	nop
+ 7ec:	00000013          	nop
+ 7f0:	00000013          	nop
+ 7f4:	00000013          	nop
+ 7f8:	00000013          	nop
+ 7fc:	00000013          	nop
+
+00000800 <_start>:
+ 800:	f1402573          	csrr	a0,mhartid
+ 804:	e101                	bnez	a0,804 <_start+0x4>
+ 806:	4e01                	li	t3,0
+ 808:	00000297          	auipc	t0,0x0
+ 80c:	eb828293          	addi	t0,t0,-328 # 6c0 <trap_vector>
+ 810:	30529073          	csrw	mtvec,t0
+ 814:	4505                	li	a0,1
+ 816:	057e                	slli	a0,a0,0x1f
+ 818:	00054863          	bltz	a0,828 <_start+0x28>
+ 81c:	0ff0000f          	fence
+ 820:	85f2                	mv	a1,t3
+ 822:	4501                	li	a0,0
+ 824:	00000073          	ecall
+ 828:	00000293          	li	t0,0
+ 82c:	00028d63          	beqz	t0,846 <_start+0x46>
+ 830:	10529073          	csrw	stvec,t0
+ 834:	62ad                	lui	t0,0xb
+ 836:	10928293          	addi	t0,t0,265 # b109 <__global_pointer$+0x9f81>
+ 83a:	30229073          	csrw	medeleg,t0
+ 83e:	30202373          	csrr	t1,medeleg
+ 842:	ec6299e3          	bne	t0,t1,714 <handle_exception>
+ 846:	30005073          	csrwi	mstatus,0
+ 84a:	6509                	lui	a0,0x2
+ 84c:	80050513          	addi	a0,a0,-2048 # 1800 <__global_pointer$+0x678>
+ 850:	30052073          	csrs	mstatus,a0
+ 854:	00000297          	auipc	t0,0x0
+ 858:	04228293          	addi	t0,t0,66 # 896 <_run_test>
+ 85c:	34129073          	csrw	mepc,t0
+ 860:	f1402573          	csrr	a0,mhartid
+ 864:	30200073          	mret
+	...
+
+Disassembly of section .text:
+
+00000880 <MSG_TRAP>:
+ 880:	7242                	flw	ft4,48(sp)
+ 882:	6165                	addi	sp,sp,112
+ 884:	696f706b          	.insn	4, 0x696f706b
+ 888:	746e                	flw	fs0,248(sp)
+ 88a:	6920                	flw	fs0,80(a0)
+ 88c:	65442073          	csrs	0x654,s0
+ 890:	6574                	flw	fa3,76(a0)
+ 892:	00217463          	bgeu	sp,sp,89a <do_break+0x2>
+
+00000896 <_run_test>:
+ 896:	4e09                	li	t3,2
+
+00000898 <do_break>:
+ 898:	9002                	ebreak
+ 89a:	a019                	j	8a0 <fail>
+ 89c:	01c01863          	bne	zero,t3,8ac <pass>
+
+000008a0 <fail>:
+ 8a0:	0ff0000f          	fence
+ 8a4:	85f2                	mv	a1,t3
+ 8a6:	4505                	li	a0,1
+ 8a8:	00000073          	ecall
+
+000008ac <pass>:
+ 8ac:	0ff0000f          	fence
+ 8b0:	85f2                	mv	a1,t3
+ 8b2:	4501                	li	a0,0
+ 8b4:	00000073          	ecall
+
+000008b8 <mtvec_handler>:
+ 8b8:	430d                	li	t1,3
+ 8ba:	342022f3          	csrr	t0,mcause
+ 8be:	fe6291e3          	bne	t0,t1,8a0 <fail>
+ 8c2:	00000317          	auipc	t1,0x0
+ 8c6:	fd630313          	addi	t1,t1,-42 # 898 <do_break>
+ 8ca:	341022f3          	csrr	t0,mepc
+ 8ce:	fc6299e3          	bne	t0,t1,8a0 <fail>
+ 8d2:	bfe9                	j	8ac <pass>
+
+000008d4 <ecall>:
+ 8d4:	00000073          	ecall
+	...
+
+000008e0 <sc_exit>:
+ 8e0:	00000297          	auipc	t0,0x0
+ 8e4:	81428293          	addi	t0,t0,-2028 # f4 <SIM_EXIT>
+ 8e8:	8282                	jr	t0
+ 8ea:	00000013          	nop
+ 8ee:	00000013          	nop
+ 8f2:	00000013          	nop
+ 8f6:	00000013          	nop
+ 8fa:	00000013          	nop
+ 8fe:	0001                	nop
+	...
+
+Disassembly of section .data:
+
+00000920 <begin_regstate>:
+	...
+
+Disassembly of section .tohost:
+
+00000940 <tohost>:
+	...
+
+00000980 <fromhost>:
+	...
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	4a41                	li	s4,16
+   2:	0000                	unimp
+   4:	7200                	flw	fs0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <CL_SIZE-0xc>
+   c:	0040                	addi	s0,sp,4
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3376                	.insn	2, 0x3376
+  14:	6932                	flw	fs2,12(sp)
+  16:	7032                	flw	ft0,44(sp)
+  18:	5f31                	li	t5,-20
+  1a:	326d                	jal	fffff9c4 <__global_pointer$+0xffffe83c>
+  1c:	3070                	.insn	2, 0x3070
+  1e:	665f 7032 5f32      	.insn	6, 0x5f327032665f
+  24:	30703263          	.insn	4, 0x30703263
+  28:	7a5f 6369 7273      	.insn	6, 0x727363697a5f
+  2e:	7032                	flw	ft0,44(sp)
+  30:	5f30                	lw	a2,120(a4)
+  32:	697a                	flw	fs2,156(sp)
+  34:	6566                	flw	fa0,88(sp)
+  36:	636e                	flw	ft6,216(sp)
+  38:	6965                	lui	s2,0x19
+  3a:	7032                	flw	ft0,44(sp)
+  3c:	5f30                	lw	a2,120(a4)
+  3e:	6d7a                	flw	fs10,156(sp)
+  40:	756d                	lui	a0,0xffffb
+  42:	316c                	.insn	2, 0x316c
+  44:	3070                	.insn	2, 0x3070
+  46:	0800                	addi	s0,sp,16
+  48:	0a01                	addi	s4,s4,0
+  4a:	Address 0x4a is out of bounds.
+
