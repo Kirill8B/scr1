@@ -1,0 +1,57 @@
+scr1_top_tb_ahb
+[0;34m---Test:                           or.hex[0m
+Detect OR command
+Current Program Counter = 000002a8
+Detect OR command
+Current Program Counter = 00000324
+Detect OR command
+Current Program Counter = 00000360
+Detect OR command
+Current Program Counter = 00000384
+Detect OR command
+Current Program Counter = 00000384
+Detect OR command
+Current Program Counter = 000003dc
+Detect OR command
+Current Program Counter = 000003dc
+Detect OR command
+Current Program Counter = 0000040c
+Detect OR command
+Current Program Counter = 0000040c
+Detect OR command
+Current Program Counter = 00000464
+Detect OR command
+Current Program Counter = 00000464
+Detect OR command
+Current Program Counter = 00000490
+Detect OR command
+Current Program Counter = 00000490
+Detect OR command
+Current Program Counter = 000004bc
+Detect OR command
+Current Program Counter = 000004bc
+Detect OR command
+Current Program Counter = 00000514
+Detect OR command
+Current Program Counter = 00000514
+Detect OR command
+Current Program Counter = 0000056c
+Detect OR command
+Current Program Counter = 0000056c
+Detect OR command
+Current Program Counter = 00000598
+Detect OR command
+Current Program Counter = 00000598
+Detect OR command
+Current Program Counter = 000005c4
+Detect OR command
+Current Program Counter = 000005c4
+Detect OR command
+Current Program Counter = 0000062c
+[0;32mTest passed[0m
+
+#--------------------------------------
+# Summary: 1/1 tests passed
+#--------------------------------------
+
+- /home/kirill/projects/lab-riscv-asm/scr1/src/tb/scr1_top_tb_runtests.sv:199: Verilog $finish
